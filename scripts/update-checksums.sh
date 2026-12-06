@@ -67,9 +67,11 @@ for version in "$@"; do
     [[ "$version" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || { echo "Invalid version: $version" >&2; exit 2; }
     meta="$(release_meta "$version")" \
         || { echo "Release $version of $feature not found (or API rate limited)." >&2; exit 1; }
+    new=() # appended only once every asset of the version is fetched and checked
     for asset in $(assets "$version"); do
         if grep -qE "^$version $asset " "$file" 2>/dev/null; then echo "skip (listed): $version $asset"; continue; fi
-        curl -fsSL --retry 3 -o "$tmp/$asset" "$(release_url "$version")/$asset"
+        curl -fsSL --retry 3 -o "$tmp/$asset" "$(release_url "$version")/$asset" \
+            || { echo "Cannot download $asset for $feature $version; nothing added for $version." >&2; exit 1; }
         sha="$(sha256sum "$tmp/$asset" | cut -d' ' -f1)"
         recorded="$(recorded_sha256 "$asset" <<<"$meta")"
         if [ -z "$recorded" ]; then
@@ -77,7 +79,7 @@ for version in "$@"; do
         elif [ "$recorded" != "$sha" ]; then
             echo "digest mismatch for $asset: downloaded $sha, release $recorded" >&2; exit 1
         fi
-        echo "$version $asset $sha" >> "$file"
-        echo "added: $version $asset $sha"
+        new+=("$version $asset $sha")
     done
+    for line in "${new[@]}"; do echo "$line" >> "$file"; echo "added: $line"; done
 done
