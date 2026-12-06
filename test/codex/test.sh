@@ -21,8 +21,13 @@ rejects() {
     grep -qF "$message" <<<"$output"
 }
 
+dir_of() { dirname "$(readlink -f "$(command -v "$1")")"; }
+
 check "codex on PATH" command -v codex
 check "codex runs" codex --version
+check "code mode host is executable" test -x /usr/local/bin/codex-code-mode-host
+check "code mode host is beside codex" test "$(dir_of codex)" = "$(dir_of codex-code-mode-host)"
+check "code mode host runs" codex-code-mode-host --help
 check "configure.sh installed" test -x "$configure"
 check "install with no options succeeds" install_with
 check "apply with no options succeeds" "$tmp/state/configure.sh" apply

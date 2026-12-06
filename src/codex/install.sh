@@ -83,17 +83,26 @@ VERSION="$(normalize_tag "$VERSION")"
 VERSION="${VERSION#v}"
 TARGET="${ARCH}-unknown-linux-musl"
 ASSET="codex-${TARGET}.tar.gz"
+# Codex runs commands through this helper, which it looks for beside its own binary.
+HOST="codex-code-mode-host-${TARGET}"
+HOST_ASSET="${HOST}.tar.gz"
 
 # git: marketplaces are cloned with it when the container is created.
 ensure_pkgs curl ca-certificates tar git
 EXPECTED="$(shipped_sha256 "$VERSION" "$ASSET")"
+EXPECTED_HOST="$(shipped_sha256 "$VERSION" "$HOST_ASSET")"
 
-echo "Installing Codex CLI ${VERSION} (${ARCH})"
-download "https://github.com/openai/codex/releases/download/rust-v${VERSION}/${ASSET}" "${TMP_DIR}/${ASSET}"
+echo "Installing Codex CLI ${VERSION} (${ARCH}) and its Code Mode host"
+BASE_URL="https://github.com/openai/codex/releases/download/rust-v${VERSION}"
+download "${BASE_URL}/${ASSET}" "${TMP_DIR}/${ASSET}"
 verify_sha256 "${TMP_DIR}/${ASSET}" "$EXPECTED"
+download "${BASE_URL}/${HOST_ASSET}" "${TMP_DIR}/${HOST_ASSET}"
+verify_sha256 "${TMP_DIR}/${HOST_ASSET}" "$EXPECTED_HOST"
 
 tar -xzf "${TMP_DIR}/${ASSET}" -C "$TMP_DIR" "codex-${TARGET}"
+tar -xzf "${TMP_DIR}/${HOST_ASSET}" -C "$TMP_DIR" "$HOST"
 install -m 0755 "${TMP_DIR}/codex-${TARGET}" /usr/local/bin/codex
+install -m 0755 "${TMP_DIR}/${HOST}" /usr/local/bin/codex-code-mode-host
 codex --version
 
 bash "$FEATURE_DIR/configure.sh" install

@@ -19,6 +19,7 @@ done
 check "yq on PATH" command -v yq
 check "claude on PATH" command -v claude
 check "codex on PATH" command -v codex
+check "codex-code-mode-host on PATH" command -v codex-code-mode-host
 check "copilot on PATH" command -v copilot
 check "shellcheck on PATH" command -v shellcheck
 check "yamllint on PATH" command -v yamllint

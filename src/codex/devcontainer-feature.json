@@ -1,8 +1,8 @@
 {
   "id": "codex",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "name": "Codex CLI",
-  "description": "Installs the Codex CLI from GitHub releases, verified against the sha256 shipped in the feature's checksums.txt, then adds marketplaces and plugins each time the container is created.",
+  "description": "Installs the Codex CLI and its Code Mode host from GitHub releases, verified against the sha256 shipped in the feature's checksums.txt, then adds marketplaces and plugins each time the container is created.",
   "documentationURL": "https://github.com/Jubast/devcontainer-features/tree/main/src/codex",
   "licenseURL": "https://github.com/Jubast/devcontainer-features/blob/main/LICENSE",
   "keywords": [
