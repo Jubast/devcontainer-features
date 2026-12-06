@@ -101,8 +101,8 @@ verify_sha256 "${TMP_DIR}/${HOST_ASSET}" "$EXPECTED_HOST"
 
 tar -xzf "${TMP_DIR}/${ASSET}" -C "$TMP_DIR" "codex-${TARGET}"
 tar -xzf "${TMP_DIR}/${HOST_ASSET}" -C "$TMP_DIR" "$HOST"
-install -m 0755 -o root -g root "${TMP_DIR}/codex-${TARGET}" /usr/local/bin/codex
-install -m 0755 -o root -g root "${TMP_DIR}/${HOST}" /usr/local/bin/codex-code-mode-host
+install -m 0755 "${TMP_DIR}/codex-${TARGET}" /usr/local/bin/codex
+install -m 0755 "${TMP_DIR}/${HOST}" /usr/local/bin/codex-code-mode-host
 codex --version
 
 bash "$FEATURE_DIR/configure.sh" install
