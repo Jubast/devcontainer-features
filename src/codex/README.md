@@ -1,6 +1,6 @@
 # Codex CLI (`codex`)
 
-Installs the [Codex CLI](https://developers.openai.com/codex/plugins) and configures it each time the container is created: adds marketplaces and installs plugins.
+Installs the [Codex CLI](https://developers.openai.com/codex/plugins) with its Code Mode host and configures it each time the container is created: adds marketplaces and installs plugins.
 
 ```jsonc
 "features": {
@@ -30,7 +30,7 @@ Blank entries are ignored. Malformed options fail the build.
 
 ## Source and integrity
 
-- Source: GitHub release asset `codex-<x86_64|aarch64>-unknown-linux-musl.tar.gz` (tag `rust-v<version>`).
-- **No upstream checksum file.** Releases carry sigstore bundles, which are not verified here. The sha256 of each supported release is committed in [`checksums.txt`](checksums.txt) (computed from the downloaded asset and cross-checked against GitHub's recorded digest). The install fails for a version that is not listed. Add one with `scripts/update-checksums.sh codex <version>` in a reviewed PR.
+- Source: GitHub release assets `codex-<x86_64|aarch64>-unknown-linux-musl.tar.gz` and `codex-code-mode-host-<x86_64|aarch64>-unknown-linux-musl.tar.gz` (tag `rust-v<version>`), installed as `/usr/local/bin/codex` and `/usr/local/bin/codex-code-mode-host`. Codex looks for the host beside its own binary and models run commands only through it, so both are always installed at the same version. No config option is needed.
+- **No upstream checksum file.** Releases carry sigstore bundles, which are not verified here. The sha256 of both assets of each supported release is committed in [`checksums.txt`](checksums.txt) (computed from the downloaded asset and cross-checked against GitHub's recorded digest). The install fails for a version that is not listed. Add one with `scripts/update-checksums.sh codex <version>` in a reviewed PR.
 
 Debian and Ubuntu based images only; amd64 and arm64. See the [repository README](../../README.md).

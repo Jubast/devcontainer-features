@@ -26,7 +26,10 @@ assets() { # version
         herdr-core) echo herdr-core-linux-x86_64.tar.gz herdr-core-linux-aarch64.tar.gz ;;
         gcm) echo "gcm-linux-x64-$1.deb" "gcm-linux-arm64-$1.deb" ;;
         shellcheck) echo "shellcheck-v$1.linux.x86_64.tar.xz" "shellcheck-v$1.linux.aarch64.tar.xz" ;;
-        codex) echo codex-x86_64-unknown-linux-musl.tar.gz codex-aarch64-unknown-linux-musl.tar.gz ;;
+        codex)
+            for a in codex codex-code-mode-host; do
+                echo "$a-x86_64-unknown-linux-musl.tar.gz" "$a-aarch64-unknown-linux-musl.tar.gz"
+            done ;;
     esac
 }
 
